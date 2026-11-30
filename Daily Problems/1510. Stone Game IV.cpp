@@ -1,10 +1,12 @@
 class Solution {
 public:
+    // Memoized
     vector<int> dp;
     bool solve(int n)
     {
         if(n == 0)
             return false;
+        // If already found
         if(dp[n] != -1)
             return dp[n];
         for(int k = 1;k * k <= n;k++)
