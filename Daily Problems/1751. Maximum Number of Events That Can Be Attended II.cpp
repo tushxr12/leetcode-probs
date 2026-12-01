@@ -1,4 +1,7 @@
 //Recursion
+// TC: (O(N log N + N times K))
+
+SC: \(O(N \times K)\)
 class Solution {
 private:
     int solve(int index, vector<vector<int>> &events, int n, int k)
