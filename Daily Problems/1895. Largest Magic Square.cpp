@@ -1,12 +1,12 @@
 // TC : O(M*N*Side*Side)
 // SC : O(M*N)
+
 class Solution {
 public:
     int largestMagicSquare(vector<vector<int>>& grid) {
         int rows = grid.size();
         int cols = grid[0].size();
 
-        // Row Cumulative Sum
         vector<vector<int>> rcs(rows, vector<int> (cols));
         for(int i = 0;i < rows;i++){
             rcs[i][0] = grid[i][0];
@@ -15,7 +15,6 @@ public:
             }
         }
 
-        // Column Cumulative Sum
         vector<vector<int>> ccs(rows, vector<int> (cols));
         for(int j = 0;j < cols;j++){
             ccs[0][j] = grid[0][j];
@@ -24,7 +23,6 @@ public:
             }
         }
 
-        // Try to iterate on all possible side squares
         for(int side = min(rows, cols); side >= 2;side--)
         {
             for(int i = 0; i + side - 1 < rows;i++){
@@ -32,11 +30,8 @@ public:
 
                     int targetSum = rcs[i][j+side-1] - (j > 0 ? rcs[i][j-1] : 0);
 
-                    // Now check that all rows, cols, diag, antiDiag sum should be equal for a magic square
-
                     bool allSame = true;
 
-                    // Check rows
                     for(int r = i + 1; r < i + side;r++)
                     {
                         int currSum = rcs[r][j+side-1] - (j > 0 ? rcs[r][j-1] : 0);
