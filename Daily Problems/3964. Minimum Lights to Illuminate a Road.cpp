@@ -18,6 +18,7 @@ public:
             }
         }
 
+        // get the cumulative same and store
         int cumSum = 0, ans = 0;
 
         for(int i = 0;i < n;i++)
